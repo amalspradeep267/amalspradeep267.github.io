@@ -14,7 +14,7 @@ window.SITE = {
       { label: "Focus", value: "Mechanical design · Embedded · ROS 2" }
     ],
     resumeUrl: "media/Amal_S_Pradeep_Resume.pdf",   // leave empty to hide the Resume button
-    emails: ["amalspradeep267@gmail.com", "souparnikapradeep.a@northeastern.edu"],   // first one is used by "Get in touch"
+    emails: ["souparnikapradeep.a@northeastern.edu"],   // matches the current resume; first one is used by "Get in touch"
     photo: "",                          // e.g. "media/profile.jpg"; empty shows initials
     portrait: "media/portrait.jpg"      // faded inside the hero race track; set to "" to remove it
   },
@@ -38,8 +38,31 @@ window.SITE = {
     { value: 94, min: 50, max: 100, step: 10, unit: "%",
       label: "Automotive Systems · NPTEL", detail: "Top 2% · Elite · IIT Madras, India" }
   ],
-  // Projects on the wheel, in order
+  // Projects, in order (the 3D model in this section loops every 4 projects, so any number works)
   projects: [
+    {
+      name: "Frameless BLDC Actuator & Planetary Stage",
+      kind: "Team of 4 · Built and tested",
+      date: "Sep – Dec 2026",
+      description: "A direct-drive actuator built around a frameless BLDC motor, then a 6:1 planetary stage for it (3 planets, module 0.5). I designed the complete gearbox and made the actuator's SolidWorks section and exploded views; the team 3D-printed and tested the stage on the bench, measuring a ratio within 0.9% of nominal and 78% forward efficiency.",
+      summary: "A frameless-motor actuator and the 6:1 planetary gearbox I designed for it, built and bench-tested by the team.",
+      tags: ["SolidWorks", "Planetary gears", "Frameless BLDC", "moteus", "3D printing", "Python"],
+      metric: { value: "78%", label: "Forward efficiency, measured ratio 5.946 for 6:1" },
+      image: "media/lab-actuator.jpg",
+      links: []
+    },
+    {
+      name: "One Motor, Two Motions",
+      kind: "Individual design project · Proof of concept · In progress",
+      date: "Sep – Dec 2026",
+      description: "A proof-of-concept dual-output drive packaged in a telescoping umbrella. One frameless BLDC motor in the handle drives either a self-locking worm-and-twin-rack lift or a 3.21:1 planetary rotary output, selected by a solenoid-shifted dog clutch. Sized by virtual work and reflected inertia, and modelled as a 108-part SolidWorks assembly with scripted CadQuery design checks and 8 GD&T part drawings. It is a proof of concept and still a work in progress: designed and analysed, not yet built.",
+      summary: "Proof of concept, in progress: one frameless BLDC drives a self-locking lift or a rotary stage through a dog clutch.",
+      tags: ["SolidWorks", "CadQuery", "Worm & rack", "Planetary gears", "Dog clutch", "GD&T"],
+      metric: { value: "245 mm", label: "Self-locking lift stroke in 3.7 s, by design" },
+      image: "media/umbrella.png",
+      model3d: "umbrella",          // shows a "View in 3D" button that opens the CAD walkthrough
+      links: []
+    },
     {
       name: "Hyperion",
       kind: "Hackathon · Team of 4",
@@ -64,7 +87,7 @@ window.SITE = {
     },
     {
       name: "Retracting Track Mechanism",
-      kind: "ME 5250 · Robot Mechanics",
+      kind: "Robot Mechanics · Course project",
       date: "Oct – Nov 2025",
       description: "A 10-bar plus Chebyshev 4-bar linkage that pulls a robot's tracks in while lowering auxiliary wheels to cut drag. Mobility, kinematic and singularity analysis, SolidWorks CAD and a 3D-printed prototype.",
       summary: "A linkage that retracts robot tracks and drops auxiliary wheels to cut drag, analysed and prototyped.",
@@ -78,7 +101,7 @@ window.SITE = {
     },
     {
       name: "WALL-E Robot",
-      kind: "EECE 5554 · Team project",
+      kind: "Robotic Sensing & Navigation · Team project",
       date: "Sep – Dec 2025",
       description: "The sensing layer for a differential-drive robot localized with an EKF: a ROS 2 MPU-6050 driver, Arduino encoder and per-wheel PID firmware, a text serial protocol, and 3D-printed sensor mounts.",
       summary: "ROS 2 IMU driver, encoder and PID motor firmware, and sensor mounts for an EKF-localized robot.",
@@ -89,8 +112,8 @@ window.SITE = {
     },
     {
       name: "DQN vs Double DQN",
-      kind: "CS 5180 · Reinforcement Learning",
-      date: "Spring 2026",
+      kind: "Reinforcement Learning · Course project",
+      date: "Jan – Apr 2026",
       description: "A controlled comparison on CartPole and LunarLander across 5 seeds that measures Q-value overestimation directly. Double DQN reduces the bias in both environments, but whether that helps the policy depends on the task.",
       summary: "Measured Q-value overestimation in DQN vs Double DQN on CartPole and LunarLander over 5 seeds.",
       tags: ["PyTorch", "Gymnasium", "Python"],
@@ -100,8 +123,8 @@ window.SITE = {
     },
     {
       name: "3R Arm Under Gravity",
-      kind: "ME 5250 · Robot Mechanics",
-      date: "Dec 2025",
+      kind: "Robot Mechanics · Course project",
+      date: "Sep – Dec 2025",
       description: "Forward dynamics of a three-link arm falling from rest, derived with Euler–Lagrange: mass matrix from link Jacobians, gravity vector, and Coriolis terms from Christoffel symbols, integrated in MATLAB.",
       summary: "Euler–Lagrange forward dynamics of a three-link arm falling under gravity, simulated in MATLAB.",
       tags: ["MATLAB", "Lagrangian dynamics", "Simulation"],
@@ -144,7 +167,8 @@ window.SITE = {
       points: [
         "Led mechanical design of the V1 underwater vehicle from concept through fabrication",
         "Directed a 3-person mechanical team and released 30+ structural parts in SolidWorks and Fusion 360",
-        "Ran flow and structural simulations before fabrication, cutting iteration turnaround by over 60%",
+        "Ran flow and structural simulations to diagnose issues found in pool testing of the built V1, cutting iteration turnaround by over 60%",
+        "Designed and FDM 3D printed (PLA, ABS) 30+ parts for fast iteration, from prototypes and test fixtures to enclosure, thruster-guard and final vehicle parts",
         "Owned the BOM and manufacturing documentation, and coordinated vendors and fabrication"
       ]
     },
@@ -170,9 +194,9 @@ window.SITE = {
   ],
 
   skills: [
-    { group: "Design & CAD", items: ["SolidWorks", "Fusion 360", "Engineering drawings", "BOM management", "DFM"] },
-    { group: "Analysis & Simulation", items: ["SolidWorks Flow Simulation", "Structural FEA", "MATLAB", "LTspice", "Proteus"] },
-    { group: "Fabrication & Hardware", items: ["FDM 3D printing", "Mechanical assembly", "Pixhawk", "Arduino", "Siemens PLC & HMI"] },
+    { group: "Design & CAD", items: ["SolidWorks", "Fusion 360", "GD&T drawings", "CadQuery", "BOM management", "DFM"] },
+    { group: "Analysis & Simulation", items: ["SolidWorks Flow Simulation", "Structural FEA", "System identification", "Root cause analysis", "MATLAB", "Simulink"] },
+    { group: "Fabrication & Hardware", items: ["FDM 3D printing (PLA, ABS)", "Mechanical assembly", "Frameless BLDC motors", "Pixhawk", "Arduino", "Siemens PLC & HMI"] },
     { group: "Software", items: ["Python", "ROS 2", "MATLAB", "Linux", "PyTorch", "Git"] }
   ],
 

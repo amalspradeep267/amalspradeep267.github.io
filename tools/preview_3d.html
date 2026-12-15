@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>CAD preview</title>
+<style>html,body{margin:0;height:100%;background:#0a0b0d}#v{position:fixed;inset:0;background:radial-gradient(ellipse 55% 60% at 50% 55%,#252930 0%,#14161b 55%,#0a0b0d 100%)}#v canvas{width:100%;height:100%;display:block}</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+</head><body><div id="v"></div>
+<script type="module">
+// ?e=0..1 explode, ?az= yaw deg, ?el= pitch deg, ?spin=1 to loop the turntable + explode
+import { createCadViewer } from '../cad3d.js';
+const q = new URLSearchParams(location.search);
+if (q.get('bg') === '0') { document.body.style.background = 'transparent'; document.getElementById('v').style.background = 'none'; }
+const v = await createCadViewer(document.getElementById('v'), { url: '../media/3d/lab3_actuator.glb' });
+const pose = { e: +(q.get('e') ?? 0), yaw: +(q.get('az') ?? 325), pitch: +(q.get('el') ?? 16) };
+if (q.get('bg') === '0') v.renderer.setClearColor(0, 0);
+addEventListener('resize', () => { v.resize(); v.render(pose); });
+if (q.get('spin')) {
+  const t0 = performance.now();
+  const loop = (t) => { const s = (t - t0) / 12000; v.render({ e: 0.5 - 0.5 * Math.cos(s * 2 * Math.PI), yaw: 325 + s * 360, pitch: 16 + 8 * Math.sin(s * 2 * Math.PI) }); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+} else v.render(pose);
+document.title = 'ready';
+</script></body></html>

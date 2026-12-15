@@ -347,121 +347,18 @@
       <path class="car__plate" d="${P([[-1110, 40], [-1040, 40], [-1010, 300], [-1090, 290]])}"/>
     </g>`;
 
-  // Seeded scatter for rubber marbles on the shoulder
-  let seed = 7;
-  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  const marbles = Array.from({ length: 46 }, () => {
-    const a = rnd() * 360, r = 452 + rnd() * 16, [x, y] = pt(a, r);
-    return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(2 + rnd() * 5).toFixed(1)}" ry="${(1.5 + rnd() * 3).toFixed(1)}" transform="rotate(${(a + 90).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
-  }).join("");
-  const fasteners = Array.from({ length: 5 }, (_, i) => { const [x, y] = pt(i * 72 + 18, 248); return `<circle cx="${x}" cy="${y}" r="8"/>`; }).join("");
-  const badges = projects.map((pr, i) => `
-    <g class="badge" data-i="${i}" transform="rotate(${-i * STEP}) translate(342 0)">
-      <g class="badge__up"><circle r="30"/><text>${String(i + 1).padStart(2, "0")}</text></g>
-    </g>`).join("");
-  const topText = p.name.toUpperCase();
-  const bottomText = p.role.split(" ")[0].toUpperCase();
-  const [vx, vy] = pt(-28, 304);
+  // 3D CAD model of the lab actuator in place of the wheel. projects3d.js renders it and reads
+  // window.projectPos (smoothed position in projects), so it moves only when you scroll.
   wheelHost.innerHTML = `
-    <svg viewBox="-520 -520 1040 1040" aria-hidden="true">
-      <defs>
-        <radialGradient id="tyreShade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="472">
-          <stop offset=".63" stop-color="#030303"/><stop offset=".67" stop-color="#0d0d0e"/><stop offset=".76" stop-color="#19191b"/>
-          <stop offset=".84" stop-color="#1e1e20"/><stop offset=".91" stop-color="#141415"/><stop offset=".97" stop-color="#0a0a0b"/><stop offset="1" stop-color="#030303"/>
-        </radialGradient>
-        <linearGradient id="lightDir" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/>
-          <stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/>
-        </linearGradient>
-        <linearGradient id="lipGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#9ea2aa"/><stop offset=".3" stop-color="#3a3d43"/><stop offset=".55" stop-color="#6f737b"/><stop offset="1" stop-color="#1c1d21"/>
-        </linearGradient>
-        <radialGradient id="coverSheen" cx=".32" cy=".28" r=".75">
-          <stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".5" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#000" stop-opacity=".35"/>
-        </radialGradient>
-        <radialGradient id="nutGrad" cx=".35" cy=".3" r=".8">
-          <stop offset="0" stop-color="#eef77a"/><stop offset=".45" stop-color="#b9c933"/><stop offset="1" stop-color="#4d5509"/>
-        </radialGradient>
-        <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7dade"/><stop offset=".5" stop-color="#6a6e76"/><stop offset="1" stop-color="#2a2c31"/></linearGradient>
-        <linearGradient id="carGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2d33"/><stop offset="1" stop-color="#0e0f12"/></linearGradient>
-        <linearGradient id="carFade" gradientUnits="userSpaceOnUse" x1="-1500" y1="0" x2="6600" y2="0">
-          <stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".22" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/>
-        </linearGradient>
-        <mask id="carMask" maskUnits="userSpaceOnUse" x="-2000" y="-1200" width="9000" height="2000"><rect x="-2000" y="-1200" width="9000" height="2000" fill="url(#carFade)"/></mask>
-        <pattern id="carbon" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="14" height="14" fill="#0e0f11"/><rect width="7" height="7" fill="#17181b"/><rect x="7" y="7" width="7" height="7" fill="#17181b"/>
-          <path d="M0 3.5 H7 M7 10.5 H14" stroke="#1d1f23" stroke-width="1"/>
-        </pattern>
-        <filter id="rubber" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" seed="7"/>
-          <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0"/>
-          <feComposite in2="SourceGraphic" operator="in"/>
-        </filter>
-        <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
-        <filter id="emboss" x="-5%" y="-5%" width="110%" height="110%">
-          <feOffset dx="-1.2" dy="-1.2" in="SourceAlpha" result="hi"/><feFlood flood-color="#fff" flood-opacity=".09"/><feComposite in2="hi" operator="in" result="hiC"/>
-          <feOffset dx="1.5" dy="1.5" in="SourceAlpha" result="lo"/><feFlood flood-color="#000" flood-opacity=".8"/><feComposite in2="lo" operator="in" result="loC"/>
-          <feMerge><feMergeNode in="loC"/><feMergeNode in="hiC"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-        <path id="topArc" d="${arcD(380, 202, 338)}"/>
-        <path id="botArc" d="M ${pt(158, 426).join(" ")} A 426 426 0 0 0 ${pt(22, 426).join(" ")}"/>
-        <path id="sizeArc" d="${arcD(328, -40, 40)}"/>
-        <path id="sizeArc2" d="${arcD(328, 140, 220)}"/>
-        <clipPath id="tyreClip"><circle r="472"/></clipPath>
-      </defs>
-
-
-      <g id="wheelRot">
-        <!-- tyre -->
-        <circle r="472" fill="url(#tyreShade)"/>
-        <path class="stripe" d="${arcD(392, -50, 50)}"/>
-        <path class="stripe" d="${arcD(392, 130, 230)}"/>
-        <path class="stripe-edge" d="${arcD(383, -50, 50)} ${arcD(401, -50, 50)} ${arcD(383, 130, 230)} ${arcD(401, 130, 230)}"/>
-        <g filter="url(#emboss)">
-          <text class="wall-text"><textPath href="#topArc" startOffset="50%" text-anchor="middle">${esc(topText)}</textPath></text>
-          <text class="wall-text wall-text--sm"><textPath href="#botArc" startOffset="50%" text-anchor="middle">${esc(bottomText)}</textPath></text>
-          <text class="wall-mould"><textPath href="#sizeArc" startOffset="50%" text-anchor="middle">305/720 R18 · FRONT</textPath></text>
-          <text class="wall-mould"><textPath href="#sizeArc2" startOffset="50%" text-anchor="middle">ROTATION ▸ · MS ROBOTICS</textPath></text>
-        </g>
-        <g class="marbles">${marbles}</g>
-        <circle r="472" fill="#fff" filter="url(#rubber)"/>
-        <!-- bead seat and machined rim lip -->
-        <circle r="306" fill="#020202"/>
-        <circle r="300" fill="#08090a"/>
-        <circle r="293" fill="none" stroke="#2c2e33" stroke-width="12"/>
-        <circle r="287" fill="none" stroke="#55585f" stroke-width="1.5"/>
-        <rect x="${vx - 5}" y="${vy - 9}" width="10" height="18" rx="3" fill="url(#steel)" transform="rotate(62 ${vx} ${vy})"/>
-        <!-- carbon wheel cover -->
-        <circle r="282" fill="url(#carbon)"/>
-        <circle r="282" fill="none" stroke="#000" stroke-width="5" opacity=".7"/>
-        <circle r="232" fill="none" stroke="#08090a" stroke-width="3"/>
-        <circle r="234" fill="none" stroke="#2a2c31" stroke-width="1"/>
-        <g fill="url(#steel)">${fasteners}</g>
-        <!-- hub and centre-lock nut -->
-        <circle r="98" fill="#030304"/>
-        <circle r="86" fill="#141518" stroke="#2c2e33" stroke-width="3"/>
-        <polygon points="0,-56 48.5,-28 48.5,28 0,56 -48.5,28 -48.5,-28" fill="url(#nutGrad)" stroke="#2f3507" stroke-width="2"/>
-        <circle r="30" fill="#141516" stroke="#5c6113" stroke-width="2"/>
-        <circle r="13" fill="url(#steel)"/>
-        <rect x="-5" y="-78" width="10" height="26" rx="3" fill="url(#steel)"/>
-        ${badges}
-      </g>
-
-      <!-- fixed studio lighting over the whole wheel -->
-      <circle r="472" fill="url(#lightDir)" pointer-events="none"/>
-      <circle r="282" fill="url(#coverSheen)" pointer-events="none"/>
-      <path d="${arcD(462, 196, 252)}" class="spec" filter="url(#soft)"/>
-      <circle r="471" fill="none" stroke="#000" stroke-width="3" pointer-events="none"/>
-      <polygon class="pointer" points="492,0 516,-16 516,16"/>
-    </svg>`;
+    <div class="cad__view" id="cadView" aria-label="3D CAD model: frameless BLDC actuator with a 6:1 planetary gear stage" role="img"></div>
+    <p class="cad__cap"><b>Frameless BLDC actuator · 6:1 planetary stage</b><span>Built and tested lab hardware · drag to look around</span></p>`;
   // Whole car, faded, along the bottom of the section; its wheels turn with the big one
   const carHost = el("div", { class: "carbg", "aria-hidden": "true" },
-    `<svg viewBox="-1560 -930 8200 1440" preserveAspectRatio="xMidYMax meet">${carSvg}</svg>`);
+    `<svg viewBox="-1560 -930 8200 1440" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="carGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2d33"/><stop offset="1" stop-color="#0e0f12"/></linearGradient></defs>${carSvg}</svg>`);
   $(".wheelsec__sticky").prepend(carHost);
   const carWheels = [...carHost.querySelectorAll(".cw")];
-  const rot = $("#wheelRot", wheelHost);
-  const badgeEls = [...wheelHost.querySelectorAll(".badge")];
-  stint.innerHTML = `<span id="stintText">STINT 1/${N}</span><span class="stint__bars">${"<i></i>".repeat(N)}</span>`;
+  const badgeEls = [];
+  stint.innerHTML = `<span id="stintText">STINT 1/${N}</span><span class="stint__bars">${projects.map((pr, i) => `<button type="button" data-i="${i}" title="${esc(pr.name)}" aria-label="Project ${i + 1}: ${esc(pr.name)}"><i></i></button>`).join("")}</span>`;
   const bars = [...stint.querySelectorAll(".stint__bars i")];
 
   const renderPanel = (i) => {
@@ -479,7 +376,7 @@
       <div class="tags">${pr.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
       <div class="panel__row">
         ${pr.metric ? `<div class="metric"><b>${esc(pr.metric.value)}</b><span>${esc(pr.metric.label)}</span></div>` : "<span></span>"}
-        <div class="panel__links">${(pr.links || []).map((l, j) => `<a class="btn${j === 0 ? " btn--primary" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>
+        <div class="panel__links">${pr.model3d ? `<button type="button" class="btn btn--primary btn--3d" data-model="${esc(pr.model3d)}">View in 3D ▸</button>` : ""}${(pr.links || []).map((l, j) => `<a class="btn${j === 0 && !pr.model3d ? " btn--primary" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>
       </div>`;
     panel.dataset.href = primary ? primary.url : "";
     panel.classList.remove("is-swap"); void panel.offsetWidth; panel.classList.add("is-swap");
@@ -501,6 +398,8 @@
       lightbox.classList.add("is-open");
       return;
     }
+    const view3d = e.target.closest(".btn--3d");
+    if (view3d) { dispatchEvent(new CustomEvent("open3d", { detail: view3d.dataset.model })); return; }
     if (e.target.closest("a") || !panel.dataset.href) return;
     window.open(panel.dataset.href, "_blank", "noopener");
   });
@@ -515,10 +414,8 @@
     return Math.min(Math.max(-r.top / span, 0), 1);
   };
   const setAngle = (deg) => {
-    rot.setAttribute("transform", `rotate(${deg})`);
+    window.projectPos = deg / STEP;   // smoothed position in projects (0 = first); drives the 3D loop
     carWheels.forEach((w) => w.setAttribute("transform", `translate(${w.dataset.x} 0) rotate(${deg})`));
-    // keep badge numbers upright
-    badgeEls.forEach((b, i) => b.querySelector(".badge__up").setAttribute("transform", `rotate(${i * STEP - deg})`));
   };
   const update = () => {
     const prog = progress();
@@ -540,7 +437,7 @@
     const span = wheelSec.offsetHeight - innerHeight;
     scrollTo({ top: wheelSec.offsetTop + (span * i) / (N - 1), behavior: reduced ? "auto" : "smooth" });
   };
-  badgeEls.forEach((b) => b.addEventListener("click", () => scrollToProject(+b.dataset.i)));
+  stint.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => scrollToProject(+b.dataset.i)));
 
   /* ---------- Reveal on scroll ---------- */
   const io = new IntersectionObserver((entries) => {

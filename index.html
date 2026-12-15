@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
   <!-- Start lights -->
@@ -79,10 +80,10 @@
       <div class="wheelsec__sticky">
         <div class="section__head section__head--wheel">
           <span class="section__gear">2</span>
-          <div><h2>Projects</h2><p>Scroll to turn the wheel. Click a badge to jump.</p></div>
+          <div><h2>Projects</h2><p>Scroll through the work. Click a bar to jump to a project.</p></div>
         </div>
         <div class="wheelsec__stage">
-          <div class="wheel" id="wheel"></div>
+          <div class="cad" id="wheel"></div>
           <article class="panel" id="panel" aria-live="polite"></article>
         </div>
         <div class="stint" id="stint"></div>
@@ -130,5 +131,6 @@
 
   <script src="data.js"></script>
   <script src="app.js"></script>
+  <script type="module" src="projects3d.js"></script>
 </body>
 </html>
