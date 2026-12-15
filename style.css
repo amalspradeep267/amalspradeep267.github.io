@@ -499,6 +499,17 @@ body.is-igniting .gears a:nth-child(6) { animation-delay: .65s; } body.is-igniti
   .section__head--wheel p { display: none; }
   .stint__bars { max-width: none; }
   .panel:has(.btn--3d) .tags { display: none; }   /* room for the View in 3D button */
+  /* the card has a fixed height on phones: keep everything inside it */
+  .panel > * { flex-shrink: 0; }
+  .panel .tags { max-height: 25px; overflow: hidden; margin-top: 10px; }       /* first row of tags only */
+  .panel__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+  .panel__row { flex-wrap: nowrap; gap: 10px; margin-top: 12px; }
+  .metric { flex: 1 1 auto; min-width: 0; gap: 8px; }
+  .metric b { font-size: 22px; white-space: nowrap; }
+  .metric span { flex: 1 1 auto; min-width: 0; max-width: none; font-size: 12px;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .panel__links { flex: none; gap: 6px; }
+  .panel__links .btn { padding: 8px 11px; font-size: 11px; white-space: nowrap; }
 }
 @media (max-width: 900px) and (max-height: 720px) {
   .wheel { width: min(38svh, 72vw); margin-top: -9svh; }
@@ -510,7 +521,11 @@ body.is-igniting .gears a:nth-child(6) { animation-delay: .65s; } body.is-igniti
   .panel h3 { font-size: 22px; }
   .panel { padding: 12px 14px; }
   .panel__row { margin-top: 10px; }
-  .metric b { font-size: 22px; }
+  .metric b { font-size: 20px; }
+  .panel__desc { -webkit-line-clamp: 2; }
+}
+@media (max-width: 900px) and (max-height: 600px) {
+  .panel__kind { display: none; }
 }
 @media (max-width: 520px) {
   .hud { grid-template-columns: auto 1fr; }
