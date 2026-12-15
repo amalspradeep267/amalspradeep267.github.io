@@ -60,4 +60,5 @@ if (host && section) {
 // "View in 3D" on a project card: load the explainer only when asked for
 addEventListener('open3d', async (e) => {
   if (e.detail === 'umbrella') (await import('./umbrella3d.js')).openUmbrella();
+  if (e.detail === 'actuator') (await import('./actuator3d.js')).openActuator();
 });

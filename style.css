@@ -498,6 +498,7 @@ body.is-igniting .gears a:nth-child(6) { animation-delay: .65s; } body.is-igniti
   .pod--near { --s: clamp(130px, 38vw, 200px); }
   .section__head--wheel p { display: none; }
   .stint__bars { max-width: none; }
+  .panel:has(.btn--3d) .tags { display: none; }   /* room for the View in 3D button */
 }
 @media (max-width: 900px) and (max-height: 720px) {
   .wheel { width: min(38svh, 72vw); margin-top: -9svh; }

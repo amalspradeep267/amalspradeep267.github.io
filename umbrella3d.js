@@ -4,6 +4,7 @@
 // tubes rise 245 mm; OPEN = selector -> 19T sun -> 21T planets on pins fixed in the inner tube -> 61T ring + outer tube.
 import * as THREE from 'three';
 import { createStudio, loadModel, finishModel } from './cad3d.js';
+import { openExplainer } from './explainer.js';
 
 const MODEL_URL = 'media/3d/umbrella.glb';
 const STROKE = 245;            // mm
@@ -152,79 +153,16 @@ async function createUmbrellaViewer(host) {
   return { render, resize: studio.resize, dispose: studio.dispose };
 }
 
-// ---------- full-screen explainer UI ----------
-let open = null;
-// for testing and deep links: jump the open walkthrough to time t (seconds) and pause it
-export function seek(t) { open?.seek(t); }
-export async function openUmbrella() {
-  if (open) return;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ui = document.createElement('div');
-  ui.className = 'explainer';
-  ui.setAttribute('role', 'dialog'); ui.setAttribute('aria-modal', 'true'); ui.setAttribute('aria-label', 'One Motor, Two Motions: 3D walkthrough');
-  ui.innerHTML = `
-    <div class="explainer__view" id="umbView"><p class="explainer__loading">Loading CAD…</p></div>
-    <header class="explainer__top">
-      <div><b>One Motor, Two Motions</b><span>CAD animation · proof of concept, still in progress · designed, not yet built</span></div>
-      <button type="button" class="explainer__close" aria-label="Close">✕</button>
-    </header>
-    <div class="explainer__card" aria-live="polite"><p class="explainer__step"></p><h3></h3><p class="explainer__text"></p></div>
-    <nav class="explainer__steps">
-      <button type="button" class="explainer__play" aria-label="Pause">❚❚</button>
-      ${STEPS.map((s, i) => `<button type="button" data-i="${i}"><i></i><span>${s.title}</span></button>`).join('')}
-    </nav>`;
-  document.body.appendChild(ui);
-  document.body.classList.add('has-explainer');
-  const $ = (q) => ui.querySelector(q);
-  const stepBtns = [...ui.querySelectorAll('.explainer__steps [data-i]')];
-
-  let viewer, t = 0, playing = !reduced, last = performance.now(), raf = 0, shown = -1;
-  const close = () => {
-    cancelAnimationFrame(raf); viewer?.dispose(); ui.remove(); document.body.classList.remove('has-explainer');
-    removeEventListener('keydown', onKey); open = null;
-  };
-  const onKey = (e) => {
-    if (e.key === 'Escape') close();
-    if (e.key === ' ') { e.preventDefault(); setPlaying(!playing); }
-    if (e.key === 'ArrowRight') jump(Math.min(cur() + 1, STEPS.length - 1));
-    if (e.key === 'ArrowLeft') jump(Math.max(cur() - 1, 0));
-  };
-  const cur = () => STEPS.reduce((k, s, i) => (t >= s.t ? i : k), 0);
-  const setPlaying = (p) => { playing = p; $('.explainer__play').textContent = p ? '❚❚' : '▶'; $('.explainer__play').setAttribute('aria-label', p ? 'Pause' : 'Play'); };
-  // a jump lands just after the step's opening motion when motion is reduced, so the still pose shows it
-  const jump = (i) => { t = reduced ? Math.min((STEPS[i + 1]?.t ?? T_END) - 0.01, STEPS[i].t + 6.5) : STEPS[i].t; };
-  $('.explainer__close').addEventListener('click', close);
-  $('.explainer__play').addEventListener('click', () => setPlaying(!playing));
-  stepBtns.forEach((b) => b.addEventListener('click', () => jump(+b.dataset.i)));
-  addEventListener('keydown', onKey);
-  open = { close, seek: (s) => { t = s; setPlaying(false); } };
-
-  try {
-    viewer = await createUmbrellaViewer($('#umbView'));
-  } catch (err) {
-    $('.explainer__loading').textContent = '3D view is not available on this device.';
-    console.warn(err);
-    return;
-  }
-  $('.explainer__loading').remove();
-  new ResizeObserver(() => viewer.resize()).observe($('#umbView'));
-  if (reduced) jump(0);
-
-  const frame = (now) => {
-    const dt = Math.min((now - last) / 1000, 0.1); last = now;
-    if (playing) t = (t + dt) % T_END;
-    const i = cur();
-    if (i !== shown) {
-      shown = i;
-      $('.explainer__step').textContent = `${String(i + 1).padStart(2, '0')} / ${String(STEPS.length).padStart(2, '0')}`;
-      $('.explainer__card h3').textContent = STEPS[i].title;
-      $('.explainer__text').textContent = STEPS[i].text;
-      stepBtns.forEach((b, j) => b.classList.toggle('is-now', j === i));
-    }
-    const next = STEPS[i + 1]?.t ?? T_END;
-    stepBtns[i].style.setProperty('--p', ((t - STEPS[i].t) / (next - STEPS[i].t)).toFixed(3));
-    viewer.render(stateAt(t));
-    raf = requestAnimationFrame(frame);
-  };
-  raf = requestAnimationFrame(frame);
+// ---------- full-screen walkthrough (shared player in explainer.js) ----------
+export { seek } from './explainer.js';
+export function openUmbrella() {
+  return openExplainer({
+    title: 'One Motor, Two Motions',
+    sub: 'CAD animation · proof of concept, still in progress · designed, not yet built',
+    steps: STEPS, tEnd: T_END,
+    createViewer: async (host) => {
+      const v = await createUmbrellaViewer(host);
+      return { ...v, render: (t) => v.render(stateAt(t)) };
+    },
+  });
 }

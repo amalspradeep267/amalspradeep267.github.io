@@ -20,7 +20,7 @@ export const ACTUATOR_STAGES = [
 ];
 
 // Finish per part: printed PLA gets a satin clear-coat, hardware gets real metal.
-const FINISH = [
+export const ACTUATOR_FINISH = [
   [/screw|bearing|shaft|deep_groove/i, { metalness: 1, roughness: 0.26, color: 0xc9cdd3 }],
   [/ri60/i,        { metalness: 1, roughness: 0.34, color: 0xb87333 }],
   [/magnet|wave/i, { metalness: 1, roughness: 0.3,  color: 0x9aa0a8 }],
@@ -105,7 +105,7 @@ export async function loadModel(url) {
 
 // Materials + fine edge lines. finish: [[name regex, material params], ...]; unmatched parts get satin PLA in their CAD colour.
 // clip(name) -> array of clipping planes for that part (or undefined).
-export function finishModel(model, finish = FINISH, { edges = true, clip } = {}) {
+export function finishModel(model, finish = ACTUATOR_FINISH, { edges = true, clip } = {}) {
   model.traverse((o) => {
     if (!o.isMesh) return;
     const name = o.name || o.parent?.name || '';
@@ -133,7 +133,7 @@ export async function createCadViewer(host, { url, stages = ACTUATOR_STAGES, edg
   const { renderer, scene, camera, floor, resize, aimLights, dispose } = createStudio(host);
   const model = await loadModel(url);
   const pivot = new THREE.Group(); pivot.add(model); scene.add(pivot);
-  finishModel(model, FINISH, { edges });
+  finishModel(model, ACTUATOR_FINISH, { edges });
 
   // stage every part; remember its assembled position
   const moving = [];

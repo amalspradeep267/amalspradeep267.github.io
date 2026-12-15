@@ -49,6 +49,7 @@ window.SITE = {
       tags: ["SolidWorks", "Planetary gears", "Frameless BLDC", "moteus", "3D printing", "Python"],
       metric: { value: "78%", label: "Forward efficiency, measured ratio 5.946 for 6:1" },
       image: "media/lab-actuator.jpg",
+      model3d: "actuator",          // "View in 3D" opens the CAD walkthrough (actuator3d.js)
       links: []
     },
     {
