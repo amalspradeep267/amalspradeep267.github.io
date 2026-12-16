@@ -84,6 +84,8 @@ window.SITE = {
       tags: ["SolidWorks", "Fusion 360", "Flow Simulation", "Pixhawk", "3D printing"],
       metric: { value: "60%", label: "Faster design iterations" },
       image: "media/rov.jpg",
+      clip: "media/clips/rov-pool.mp4",   // looping clip on the project stage
+      clipNote: "Pool test of the built V1",
       links: [{ label: "Case study", url: "https://github.com/amalspradeep267/underwater-rov-mechanical-design" }]
     },
     {
@@ -95,6 +97,8 @@ window.SITE = {
       tags: ["Linkage synthesis", "MATLAB", "SolidWorks", "3D printing"],
       metric: { value: "200°", label: "Crank range, no internal singularities" },
       image: "media/tracks.jpg",
+      clip: "media/clips/tracks.mp4",
+      clipNote: "3D-printed model, actuated by hand",
       links: [
         { label: "Repo", url: "https://github.com/amalspradeep267/retracting-track-mechanism" },
         { label: "Video", url: "https://youtu.be/18wIrvqWMg4" }
@@ -131,6 +135,8 @@ window.SITE = {
       tags: ["MATLAB", "Lagrangian dynamics", "Simulation"],
       metric: { value: "3-DOF", label: "Derived from scratch" },
       image: "media/arm.jpg",
+      clip: "media/clips/arm.mp4",
+      clipNote: "MATLAB simulation: the arm falling under gravity",
       links: [
         { label: "Repo", url: "https://github.com/amalspradeep267/3r-arm-gravity-simulation" },
         { label: "Video", url: "https://youtu.be/a26fu7pMk3Y" }

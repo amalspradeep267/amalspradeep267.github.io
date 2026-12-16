@@ -7,7 +7,7 @@ import { createStudio, loadModel, finishModel } from './cad3d.js';
 import { openExplainer } from './explainer.js';
 
 const MODEL_URL = 'media/3d/umbrella.glb';
-const STROKE = 245;            // mm
+export const STROKE = 245;     // mm
 const LEAD = 5.03;             // mm of rack travel per worm revolution (2-start, m0.8)
 const SHIFT = 3;               // mm of selector travel either side of neutral
 const Z_SUN = 19, Z_PLANET = 21, Z_RING = 61;
@@ -69,7 +69,7 @@ function stateAt(t) {
   return { cut, shift, lift, sunTurns, yaw: yaw * (1 - focus), pitch: 14 - 4 * cut, focus, focusY, zoom };
 }
 
-async function createUmbrellaViewer(host) {
+export async function createUmbrellaViewer(host) {
   const studio = createStudio(host, { fov: 22 });
   const { renderer, scene, camera, floor, aimLights } = studio;
   const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1);   // keeps z <= constant (world)

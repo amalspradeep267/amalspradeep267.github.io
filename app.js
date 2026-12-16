@@ -347,11 +347,51 @@
       <path class="car__plate" d="${P([[-1110, 40], [-1040, 40], [-1010, 300], [-1090, 290]])}"/>
     </g>`;
 
-  // 3D CAD model of the lab actuator in place of the wheel. projects3d.js renders it and reads
-  // window.projectPos (smoothed position in projects), so it moves only when you scroll.
+  // Project stage: each project shows its own visual: a 3D model where there is one (projects3d.js renders
+  // the model named by window.cadActive), else a looping clip, else the photo, else a title tile.
+  const STAGE_3D = ["actuator", "umbrella"];
   wheelHost.innerHTML = `
-    <div class="cad__view" id="cadView" aria-label="3D CAD model: frameless BLDC actuator with a 6:1 planetary gear stage" role="img"></div>
-    <p class="cad__cap"><b>Frameless BLDC actuator · 6:1 planetary stage</b><span>Built and tested lab hardware · drag to look around</span></p>`;
+    <div class="cad__stage">
+      <div class="cad__view" id="cadView" data-layer="actuator" aria-label="3D CAD model: frameless BLDC actuator with a 6:1 planetary gear stage" role="img"></div>
+      <div class="cad__view cad__view--umb" id="umbStage" data-layer="umbrella" aria-label="3D CAD model: dual-output umbrella drive, cut open" role="img"></div>
+      <video class="cad__clip" data-layer="video" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <button class="cad__img" data-layer="img" type="button"><img alt=""/><span class="panel__open">⤢ Enlarge</span></button>
+      <div class="cad__tile" data-layer="tile"><b></b><span></span></div>
+    </div>
+    <p class="cad__cap"><b></b><span></span></p>`;
+  const stageImg = wheelHost.querySelector(".cad__img");
+  const stageClip = wheelHost.querySelector(".cad__clip");
+  stageClip.addEventListener("playing", () => stageClip.classList.remove("is-wait"));
+  const showStage = (i) => {
+    const pr = projects[i];
+    const kind = STAGE_3D.includes(pr.model3d) ? pr.model3d : pr.clip && !reduced ? "video" : pr.image ? "img" : "tile";
+    wheelHost.dataset.show = kind;
+    window.cadActive = STAGE_3D.includes(kind) ? kind : false;
+    // load this model now and the next project's in the background, so it is ready when you get there
+    // (window.stage3dWant also covers requests made before projects3d.js has loaded)
+    window.stage3dWant = [pr, projects[i + 1]].filter((p) => p && STAGE_3D.includes(p.model3d)).map((p) => p.model3d);
+    window.stage3dWant.forEach((m) => dispatchEvent(new CustomEvent("stage3d", { detail: m })));
+    if (kind === "video") {
+      // no poster, and stay hidden until the new clip is actually playing: no still frame or old clip flashes up
+      if (stageClip.getAttribute("src") !== pr.clip) { stageClip.classList.add("is-wait"); stageClip.src = pr.clip; }
+      stageClip.play().catch(() => {});
+    } else stageClip.pause();
+    if (kind === "img") {
+      stageImg.style.setProperty("--img", `url('${pr.image}')`);
+      const img = stageImg.querySelector("img");
+      img.src = pr.image; img.alt = pr.name;
+      stageImg.setAttribute("aria-label", `Enlarge image: ${pr.name}`);
+      stageImg.classList.remove("is-swap"); void stageImg.offsetWidth; stageImg.classList.add("is-swap");
+    }
+    if (kind === "tile") {
+      wheelHost.querySelector(".cad__tile b").textContent = pr.metric ? pr.metric.value : pr.name;
+      wheelHost.querySelector(".cad__tile span").textContent = pr.metric ? pr.metric.label : pr.kind;
+    }
+    wheelHost.querySelector(".cad__cap b").textContent = pr.name;
+    wheelHost.querySelector(".cad__cap span").textContent =
+      STAGE_3D.includes(kind) ? "3D CAD model · drag to look around" : kind === "video" ? (pr.clipNote || "Video clip")
+      : kind === "img" ? "Click the image to enlarge" : pr.kind;
+  };
   // Whole car, faded, along the bottom of the section; its wheels turn with the big one
   const carHost = el("div", { class: "carbg", "aria-hidden": "true" },
     `<svg viewBox="-1560 -930 8200 1440" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="carGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2d33"/><stop offset="1" stop-color="#0e0f12"/></linearGradient></defs>${carSvg}</svg>`);
@@ -371,7 +411,6 @@
       <div class="panel__top"><span class="panel__num">${String(i + 1).padStart(2, "0")} / ${String(N).padStart(2, "0")}</span><span>${esc(pr.date)}</span></div>
       <h3>${title}</h3>
       <p class="panel__kind">${esc(pr.kind)}</p>
-      ${pr.image ? `<button class="panel__media" type="button" style="--img:url('${esc(pr.image)}')" aria-label="Enlarge image: ${esc(pr.name)}"><img src="${esc(pr.image)}" alt="${esc(pr.name)}"/><span class="panel__open">⤢ Enlarge</span></button>` : ""}
       <p class="panel__desc"><span class="d-long">${esc(pr.description)}</span><span class="d-short">${esc(pr.summary || pr.description)}</span></p>
       <div class="tags">${pr.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
       <div class="panel__row">
@@ -379,6 +418,7 @@
         <div class="panel__links">${pr.model3d ? `<button type="button" class="btn btn--primary btn--3d" data-model="${esc(pr.model3d)}">View in 3D ▸</button>` : ""}${(pr.links || []).map((l, j) => `<a class="btn${j === 0 && !pr.model3d ? " btn--primary" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>
       </div>`;
     panel.dataset.href = primary ? primary.url : "";
+    showStage(i);
     panel.classList.remove("is-swap"); void panel.offsetWidth; panel.classList.add("is-swap");
     badgeEls.forEach((b, j) => b.classList.toggle("is-focus", j === i));
     bars.forEach((b, j) => { b.classList.toggle("is-done", j < i); b.classList.toggle("is-now", j === i); });
@@ -390,14 +430,12 @@
   const closeLightbox = () => lightbox.classList.remove("is-open");
   lightbox.addEventListener("click", closeLightbox);
   addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+  stageImg.addEventListener("click", () => {
+    const img = stageImg.querySelector("img");
+    lightbox.querySelector("img").src = img.src; lightbox.querySelector("img").alt = img.alt;
+    lightbox.classList.add("is-open");
+  });
   panel.addEventListener("click", (e) => {
-    const media = e.target.closest(".panel__media");
-    if (media) {
-      const img = media.querySelector("img");
-      lightbox.querySelector("img").src = img.src; lightbox.querySelector("img").alt = img.alt;
-      lightbox.classList.add("is-open");
-      return;
-    }
     const view3d = e.target.closest(".btn--3d");
     if (view3d) { dispatchEvent(new CustomEvent("open3d", { detail: view3d.dataset.model })); return; }
     if (e.target.closest("a") || !panel.dataset.href) return;
@@ -414,7 +452,6 @@
     return Math.min(Math.max(-r.top / span, 0), 1);
   };
   const setAngle = (deg) => {
-    window.projectPos = deg / STEP;   // smoothed position in projects (0 = first); drives the 3D loop
     carWheels.forEach((w) => w.setAttribute("transform", `translate(${w.dataset.x} 0) rotate(${deg})`));
   };
   const update = () => {

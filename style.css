@@ -278,10 +278,29 @@ body.is-igniting .gears a:nth-child(6) { animation-delay: .65s; } body.is-igniti
 .wheelsec__stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 2vw; min-height: 0; }
 .wheel { position: relative; width: min(64svh, 40vw); aspect-ratio: 1; justify-self: center; }
 .cad { position: relative; width: min(66svh, 44vw); aspect-ratio: 1 / 1.04; justify-self: center; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 6px; }
-.cad__view { position: relative; min-height: 0; cursor: grab; touch-action: pan-y;
+/* stage layers: one shows at a time (data-show on .cad, set per project by app.js) */
+.cad__stage { position: relative; min-height: 0; container-type: size; }
+[data-layer] { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s .45s; }
+.cad[data-show="actuator"] [data-layer="actuator"], .cad[data-show="umbrella"] [data-layer="umbrella"], .cad[data-show="video"] [data-layer="video"],
+.cad[data-show="img"] [data-layer="img"], .cad[data-show="tile"] [data-layer="tile"] { opacity: 1; visibility: visible; transition: opacity .45s ease; }
+/* looping clip: its own size, centred, never larger than the stage */
+.cad[data-show] .cad__clip.is-wait { opacity: 0; transition: none; }
+.cad__clip { margin: auto; width: auto; height: auto; max-width: 100%; max-height: 100%; background: #0c0d10; border: 1px solid var(--line); }
+.cad__img { margin: auto; height: fit-content; max-height: 100%; padding: 0; overflow: hidden; cursor: zoom-in; background: #0c0d10; border: 1px solid var(--line); }
+.cad__img::before { content: ""; position: absolute; inset: -30px; background: var(--img) center / cover no-repeat; filter: blur(22px) brightness(.4); }
+.cad__img img { position: relative; width: 100%; height: auto; max-height: calc(100cqh - 2px); object-fit: contain; display: block; }
+.cad__img.is-swap img { animation: stageIn .45s ease; }
+@keyframes stageIn { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
+.cad__img:hover .panel__open, .cad__img:focus-visible .panel__open { opacity: 1; }
+.cad__tile { inset: 16% 0; display: grid; place-content: center; gap: 10px; text-align: center; border: 1px solid var(--line);
+  background: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(44,48,56,.5), transparent 75%); }
+.cad__tile b { font-family: var(--mono); font-size: clamp(34px, 5vw, 64px); color: var(--ink); letter-spacing: .02em; }
+.cad__tile span { font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.cad__view { min-height: 0; cursor: grab; touch-action: pan-y;
   background: radial-gradient(ellipse 58% 52% at 50% 56%, rgba(44,48,56,.55) 0%, rgba(22,24,29,.35) 45%, transparent 72%); }
 .cad__view.is-drag { cursor: grabbing; }
 .cad__view::before { content: ""; position: absolute; inset: 0; background: url("media/3d/lab3_actuator_poster.png") center / contain no-repeat; transition: opacity .8s ease; }
+.cad__view--umb::before { background-image: url("media/umbrella.png"); background-size: 92% auto; opacity: .55; }
 .cad__view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s ease; }
 .cad__view.is-ready::before { opacity: 0; }
 .cad__view.is-ready canvas { opacity: .9; }
