@@ -411,6 +411,7 @@
       <div class="panel__top"><span class="panel__num">${String(i + 1).padStart(2, "0")} / ${String(N).padStart(2, "0")}</span><span>${esc(pr.date)}</span></div>
       <h3>${title}</h3>
       <p class="panel__kind">${esc(pr.kind)}</p>
+      ${pr.image && (STAGE_3D.includes(pr.model3d) || (pr.clip && !reduced)) ? `<button class="panel__media" type="button" style="--img:url('${esc(pr.image)}')" aria-label="Enlarge image: ${esc(pr.name)}"><img src="${esc(pr.image)}" alt="${esc(pr.name)}"/><span class="panel__open">⤢ Enlarge</span></button>` : ""}
       <p class="panel__desc"><span class="d-long">${esc(pr.description)}</span><span class="d-short">${esc(pr.summary || pr.description)}</span></p>
       <div class="tags">${pr.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
       <div class="panel__row">
@@ -436,6 +437,14 @@
     lightbox.classList.add("is-open");
   });
   panel.addEventListener("click", (e) => {
+    // the card's photo (desktop only; shown when the stage has a 3D model or clip instead of it)
+    const media = e.target.closest(".panel__media");
+    if (media) {
+      const img = media.querySelector("img");
+      lightbox.querySelector("img").src = img.src; lightbox.querySelector("img").alt = img.alt;
+      lightbox.classList.add("is-open");
+      return;
+    }
     const view3d = e.target.closest(".btn--3d");
     if (view3d) { dispatchEvent(new CustomEvent("open3d", { detail: view3d.dataset.model })); return; }
     if (e.target.closest("a") || !panel.dataset.href) return;
