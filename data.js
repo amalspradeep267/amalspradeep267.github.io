@@ -42,10 +42,10 @@ window.SITE = {
   projects: [
     {
       name: "Frameless BLDC Actuator & Planetary Stage",
-      kind: "Team of 4 · Built and tested",
+      kind: "Original gearbox design · Team of 4 · Built and tested",
       date: "Sep – Dec 2026",
-      description: "A direct-drive actuator built around a frameless BLDC motor, then a 6:1 planetary stage for it (3 planets, module 0.5). I designed the complete gearbox and made the actuator's SolidWorks section and exploded views; the team 3D-printed and tested the stage on the bench, measuring a ratio within 0.9% of nominal and 78% forward efficiency.",
-      summary: "A frameless-motor actuator and the 6:1 planetary gearbox I designed for it, built and bench-tested by the team.",
+      description: "I designed a 6:1 planetary gearbox from scratch (3 planets, module 0.5) for a direct-drive frameless BLDC actuator, every part of the stage my own. The base actuator was a team build, for which I made the SolidWorks section and exploded views. We 3D-printed the gearbox and bench-tested it: the measured ratio came within 0.9% of nominal, at 78% forward efficiency.",
+      summary: "A 6:1 planetary gearbox I designed from scratch for a frameless-motor actuator, built and bench-tested with my team.",
       tags: ["SolidWorks", "Planetary gears", "Frameless BLDC", "moteus", "3D printing", "Python"],
       metric: { value: "78%", label: "Forward efficiency, measured ratio 5.946 for 6:1" },
       image: "media/lab-actuator.jpg",
@@ -54,10 +54,10 @@ window.SITE = {
     },
     {
       name: "One Motor, Two Motions",
-      kind: "Individual design project · Proof of concept · In progress",
+      kind: "Original design · Individual · Proof of concept",
       date: "Sep – Dec 2026",
-      description: "A proof-of-concept dual-output drive packaged in a telescoping umbrella. One frameless BLDC motor in the handle drives either a self-locking worm-and-twin-rack lift or a 3.21:1 planetary rotary output, selected by a solenoid-shifted dog clutch. Sized by virtual work and reflected inertia, and modelled as a 108-part SolidWorks assembly with scripted CadQuery design checks and 8 GD&T part drawings. It is a proof of concept and still a work in progress: designed and analysed, not yet built.",
-      summary: "Proof of concept, in progress: one frameless BLDC drives a self-locking lift or a rotary stage through a dog clutch.",
+      description: "A dual-output drive I designed from scratch and packaged in a telescoping umbrella. One frameless BLDC motor in the handle drives either a self-locking worm-and-twin-rack lift or a 3.21:1 planetary rotary output, selected by a solenoid-shifted dog clutch. I sized it by virtual work and reflected inertia, and modelled it as a 108-part SolidWorks assembly with scripted CadQuery design checks and 8 GD&T part drawings. A proof of concept, still in progress: designed and analysed, not yet built.",
+      summary: "My own proof-of-concept design: one frameless BLDC drives a self-locking lift or a rotary stage through a dog clutch.",
       tags: ["SolidWorks", "CadQuery", "Worm & rack", "Planetary gears", "Dog clutch", "GD&T"],
       metric: { value: "245 mm", label: "Self-locking lift stroke in 3.7 s, by design" },
       image: "media/umbrella.png",
@@ -79,7 +79,7 @@ window.SITE = {
       name: "Underwater ROV",
       kind: "Co-op · Mechanical R&D Lead",
       date: "May – Aug 2026",
-      description: "Led the mechanical design of a startup's first ROV prototype from sketches to pool trials: chassis, thruster layout around a sealed electronics enclosure, a hydrodynamic cover tuned for CB/CG alignment, and a slide-out electronics rail.",
+      description: "Led the mechanical design of a startup's first ROV prototype from a blank sheet to pool trials: chassis, thruster layout around a sealed electronics enclosure, a hydrodynamic cover tuned for CB/CG alignment, and a slide-out electronics rail.",
       summary: "Led mechanical design of a startup's first ROV, from sketches and CFD to pool trials.",
       tags: ["SolidWorks", "Fusion 360", "Flow Simulation", "Pixhawk", "3D printing"],
       metric: { value: "60%", label: "Faster design iterations" },
@@ -90,10 +90,10 @@ window.SITE = {
     },
     {
       name: "Retracting Track Mechanism",
-      kind: "Robot Mechanics · Course project",
+      kind: "Original design · Solo · Robot Mechanics",
       date: "Oct – Nov 2025",
-      description: "A 10-bar plus Chebyshev 4-bar linkage that pulls a robot's tracks in while lowering auxiliary wheels to cut drag. Mobility, kinematic and singularity analysis, SolidWorks CAD and a 3D-printed prototype.",
-      summary: "A linkage that retracts robot tracks and drops auxiliary wheels to cut drag, analysed and prototyped.",
+      description: "A mechanism I designed from scratch: a 10-bar linkage paired with a Chebyshev 4-bar that pulls a robot's tracks in while lowering auxiliary wheels to cut drag. I synthesised the linkage, ran the mobility, kinematic and singularity analysis, modelled it in SolidWorks and 3D-printed a working prototype.",
+      summary: "A linkage I designed to retract robot tracks and drop auxiliary wheels to cut drag, then analysed and prototyped.",
       tags: ["Linkage synthesis", "MATLAB", "SolidWorks", "3D printing"],
       metric: { value: "200°", label: "Crank range, no internal singularities" },
       image: "media/tracks.jpg",
@@ -170,7 +170,7 @@ window.SITE = {
     {
       role: "Mechanical R&D Lead (Co-op)",
       org: "Underwater robotics startup",
-      date: "May – Aug 2026",
+      date: "May 2026 – Aug 2026",
       points: [
         "Led mechanical design of the V1 underwater vehicle from concept through fabrication",
         "Directed a 3-person mechanical team and released 30+ structural parts in SolidWorks and Fusion 360",
@@ -192,7 +192,7 @@ window.SITE = {
     {
       role: "Industrial Manufacturing Intern",
       org: "L&T Rubber Machinery · Kanchipuram, India",
-      date: "Jul – Aug 2023",
+      date: "Jul 2023 – Aug 2023",
       points: [
         "Studied tire building and curing machinery through CAD models and the shop floor",
         "Supported quality checks on hydraulic and pneumatic subsystems"
